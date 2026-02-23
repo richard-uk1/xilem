@@ -79,7 +79,7 @@ impl<State>
     {
         let window_id = WindowId::next();
         let callbacks = Arc::new(window_options.callbacks);
-        Xilem::new_inner(
+        Xilem::new_with_tokio(
             ExitOnClose {
                 state,
                 running: true,
@@ -135,10 +135,11 @@ where
     where
         State: AppState,
     {
-        Self::new_inner(state, logic, Arc::new(TokioRuntime::new().unwrap()))
+        Self::new_with_tokio(state, logic, Arc::new(TokioRuntime::new().unwrap()))
     }
 
-    fn new_inner(state: State, logic: Logic, runtime: Arc<TokioRuntime>) -> Self {
+    /// Initialize the builder state for your app with an app logic function that returns a window iterator.
+    pub fn new_with_tokio(state: State, logic: Logic, runtime: Arc<TokioRuntime>) -> Self {
         Self {
             state,
             logic,

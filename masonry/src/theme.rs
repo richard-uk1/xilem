@@ -151,6 +151,7 @@ pub fn default_property_set() -> DefaultProperties {
 
     // Grid
     properties.insert::<Grid, _>(Gap::ZERO);
+    properties.insert::<listgrid::ListGrid, _>(Gap::ZERO);
 
     // TextInput
     properties.insert::<TextInput, _>(Padding::from_vh(6., 12.));

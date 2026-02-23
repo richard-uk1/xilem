@@ -205,6 +205,9 @@
 #![expect(clippy::cast_possible_truncation, reason = "Deferred: Noisy")]
 #![expect(clippy::single_match, reason = "General policy not decided")]
 
+#[cfg(target_pointer_width = "16")]
+compile_error!("pointer width must be at least 32");
+
 // TODO - re-add #[doc(hidden)]
 pub mod doc;
 

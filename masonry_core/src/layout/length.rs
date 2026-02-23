@@ -1,6 +1,8 @@
 // Copyright 2025 the Xilem Authors
 // SPDX-License-Identifier: Apache-2.0
 
+use std::iter::Sum;
+
 /// A value representing a width, height, or similar distance value.
 ///
 /// It is always finite and non-negative.
@@ -90,5 +92,11 @@ impl Length {
         } else {
             other
         }
+    }
+}
+
+impl Sum for Length {
+    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
+        iter.fold(Length::ZERO, |acc, itm| Length::px(acc.value + itm.value))
     }
 }

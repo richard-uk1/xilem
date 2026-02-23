@@ -17,6 +17,7 @@ mod grid;
 mod image;
 mod indexed_stack;
 mod label;
+pub mod listgrid;
 mod passthrough;
 mod portal;
 mod progress_bar;
